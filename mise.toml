@@ -1,0 +1,11 @@
+[tasks.build]
+description = "Build the simulated C++ device"
+run = [
+    "cmake -S . -B build",
+    "cmake --build build --parallel",
+]
+
+[tasks.demo]
+description = "Run the serial demo"
+depends = ["build"]
+run = "uv run --locked python host.py build/device"
